@@ -9,9 +9,9 @@ jobs:
     steps:
       - name: Interroger l'API de l'IBU
         run: |
-          for u in "Events?SeasonId=2627&Level=1" "Seasons"; do
-            echo "== $u"
-            code=$(curl -s -m 30 -o out.txt -w "%{http_code}" "https://biathlonresults.com/modules/sportapi/api/$u")
-            echo "HTTP $code"
-            head -c 600 out.txt; echo
+          B="https://biathlonresults.com/modules/sportapi/api"
+          for u in "Events?SeasonId=2627&Level=1" "Events?SeasonId=2627&Level=2" "Events?SeasonId=2627" "Events?SeasonId=2526&Level=1" "CupResults?CupId=BT2627SWRLCP__SWTS" "Competitions?EventId=BT2627SWRLCP01" "Stats?StatId=1"; do
+            code=$(curl -s -m 30 -o out.txt -w "%{http_code}" "$B/$u")
+            echo "== $u -> HTTP $code"
+            head -c 400 out.txt; echo
           done
