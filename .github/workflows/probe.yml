@@ -1,0 +1,17 @@
+name: Test acces IBU
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Interroger l'API de l'IBU
+        run: |
+          for u in "Events?SeasonId=2627&Level=1" "Seasons"; do
+            echo "== $u"
+            code=$(curl -s -m 30 -o out.txt -w "%{http_code}" "https://biathlonresults.com/modules/sportapi/api/$u")
+            echo "HTTP $code"
+            head -c 600 out.txt; echo
+          done
